@@ -9,6 +9,6 @@
     "test": "temencad test shapes/"
   },
   "dependencies": {
-    "temencad": "github:belteshazzar/TemenCAD#3d6151d2a80dd3e06e065202b717f8297ea32e41"
+    "temencad": "https://github.com/belteshazzar/TemenCAD/releases/download/v0.2.0/temencad-0.2.0.tgz"
   }
 }

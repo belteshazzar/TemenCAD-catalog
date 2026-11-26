@@ -58,10 +58,10 @@ shapes/<name>/
 ## Working on the catalogue
 
 ```sh
-npm install          # installs the TemenCAD engine from GitHub
+npm install          # installs the TemenCAD release named in package.json (the package with the built core)
 npm run check        # validate and build every package (what pull requests run)
 npm run build        # also writes dist/: index.json, packages/*.temen, thumbs/*.png, index.html
-TEMENCAD_DIR=../TemenCAD npm run build   # build against a local checkout of the app
+TEMENCAD_DIR=../TemenCAD npm run build   # build against a local checkout of the app (run `npm run core:wasm` there first)
 ```
 
 Thumbnails are rendered by `scripts/render.mjs`, a small software rasteriser, so CI needs no browser.
