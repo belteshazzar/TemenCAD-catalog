@@ -1,14 +1,14 @@
 {
-  "name": "temencad-catalog",
+  "name": "nabucad-catalog",
   "private": true,
   "type": "module",
-  "description": "Shared shapes for TemenCAD: validated, rendered and published as a static catalogue.",
+  "description": "Shared shapes for NabuCAD: validated, rendered and published as a static catalogue.",
   "scripts": {
     "check": "node scripts/build.mjs --check && temencad test shapes/",
     "build": "node scripts/build.mjs",
     "test": "temencad test shapes/"
   },
   "dependencies": {
-    "temencad": "https://github.com/belteshazzar/TemenCAD/releases/download/v0.3.2/temencad-0.3.2.tgz"
+    "temencad": "https://github.com/belteshazzar/NabuCAD/releases/download/v0.3.2/temencad-0.3.2.tgz"
   }
 }
