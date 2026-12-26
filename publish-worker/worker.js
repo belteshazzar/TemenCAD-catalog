@@ -1,5 +1,5 @@
 /**
- * TemenCAD publish endpoint: package submission -> pull request on the catalogue repository.
+ * NabuCAD publish endpoint: package submission -> pull request on the catalogue repository.
  * See README.md. Runs on Cloudflare Workers; no dependencies.
  */
 const JSON_HEADERS = { 'content-type': 'application/json' };
@@ -114,7 +114,7 @@ async function openPullRequest(env, manifest, files) {
   const gh = async (path, init = {}) => {
     const res = await fetch(`https://api.github.com${path}`, {
       ...init,
-      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'temencad-publish', 'content-type': 'application/json', ...(init.headers ?? {}) },
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'nabucad-publish', 'content-type': 'application/json', ...(init.headers ?? {}) },
     });
     if (!res.ok) throw new Error(`GitHub ${path}: ${res.status} ${(await res.text()).slice(0, 200)}`);
     return res.json();
@@ -138,14 +138,14 @@ async function openPullRequest(env, manifest, files) {
       body: JSON.stringify({
         title: `Share: ${manifest.title} (${manifest.name}@${manifest.version})`,
         head: `${forkOwner}:${branch}`, base: 'main',
-        body: `${preview}${manifest.description}\n\n| | |\n|---|---|\n| Author | ${manifest.author} |\n| License | ${manifest.license} |\n| Tags | ${manifest.tags.join(', ') || '—'} |\n| Module | \`${manifest.module}\` exporting \`${manifest.exports.join('`, `')}\` |\n\nSubmitted from the TemenCAD app. The preview is the author's render; the *Validate packages* check rebuilds the package and the catalogue renders its own thumbnail on merge.`,
+        body: `${preview}${manifest.description}\n\n| | |\n|---|---|\n| Author | ${manifest.author} |\n| License | ${manifest.license} |\n| Tags | ${manifest.tags.join(', ') || '—'} |\n| Module | \`${manifest.module}\` exporting \`${manifest.exports.join('`, `')}\` |\n\nSubmitted from the NabuCAD app. The preview is the author's render; the *Validate packages* check rebuilds the package and the catalogue renders its own thumbnail on merge.`,
         maintainer_can_modify: true,
       }),
     });
     return pr.html_url;
   } catch (err) {
     // Don't leave an orphan branch on the fork when the pull request could not be opened.
-    await fetch(`https://api.github.com/repos/${env.FORK_REPO}/git/refs/heads/${branch}`, { method: 'DELETE', headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, 'user-agent': 'temencad-publish' } }).catch(() => {});
+    await fetch(`https://api.github.com/repos/${env.FORK_REPO}/git/refs/heads/${branch}`, { method: 'DELETE', headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, 'user-agent': 'nabucad-publish' } }).catch(() => {});
     if (/403/.test(err.message)) throw new Error(`${err.message}. The bot token must be a classic token with the public_repo scope: fine-grained tokens cannot open pull requests on repositories the bot does not own.`);
     throw err;
   }

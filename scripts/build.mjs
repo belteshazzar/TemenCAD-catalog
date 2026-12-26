@@ -1,16 +1,17 @@
 /**
- * Validate every package under shapes/, build it with the TemenCAD engine, render a thumbnail and
+ * Validate every package under shapes/, build it with the NabuCAD engine, render a thumbnail and
  * write the static catalogue to dist/ (index.json, packages/*.temen, thumbs/*.png, index.html).
  *   node scripts/build.mjs           build dist/
  *   node scripts/build.mjs --check   validate and build only (pull requests); no dist/ output
- * Set TEMENCAD_DIR to a checkout of the app to build against local sources instead of the npm dependency.
+ * Set NABUCAD_DIR to a checkout of the app to build against local sources instead of the npm dependency.
  */
 import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const base = process.env.TEMENCAD_DIR ? pathToFileURL(resolve(process.env.TEMENCAD_DIR) + '/').href : 'temencad/';
+// Releases up to 0.3.2 predate the rename to NabuCAD, so the npm package is still called temencad.
+const base = process.env.NABUCAD_DIR ? pathToFileURL(resolve(process.env.NABUCAD_DIR) + '/').href : 'temencad/';
 const { buildProject, projectFromFolder } = await import(base + 'src/headless.js');
 const { validateManifest, buildPackage, findExports, MANIFEST, THUMB, API_VERSION } = await import(base + 'src/package.js');
 const { isScript, ENTRY } = await import(base + 'src/project.js');
@@ -18,8 +19,8 @@ const { colorHex } = await import(base + 'src/export.js');
 const { renderThumbnail } = await import(base + 'src/render.js');
 const { whereText } = await import(base + 'src/trace.js');
 
-const APP_URL = 'https://belteshazzar.github.io/TemenCAD/';
-const REPO_URL = 'https://github.com/belteshazzar/TemenCAD-catalog';
+const APP_URL = 'https://belteshazzar.github.io/NabuCAD/';
+const REPO_URL = 'https://github.com/belteshazzar/NabuCAD-catalog';
 const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6fcf'/%3E%3Cpath d='M8 11h16M16 11v12' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">`;
 const LOGO = `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b6fcf"/><path d="M8 11h16M16 11v12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>`;
@@ -137,7 +138,7 @@ ${FAVICON}
 ${head}
 </head><body>
 <header class="nav">
-  <a class="brand" href="https://belteshazzar.github.io/TemenCAD-web/">${LOGO}<span>TemenCAD</span><span class="crumb">Catalogue</span></a>
+  <a class="brand" href="https://belteshazzar.github.io/NabuCAD-web/">${LOGO}<span>NabuCAD</span><span class="crumb">Catalogue</span></a>
   <nav>
     <a href="${root}">Browse</a>
     <a href="${REPO_URL}#sharing-a-shape" target="_blank" rel="noopener">Share a shape</a>
@@ -149,7 +150,7 @@ ${head}
 <main>
 ${body}
 </main>
-<footer>Shapes are shared by their authors under the license shown on each one. Add them from <strong>+ → Add from catalogue…</strong> in the app or with <code>npx temencad add &lt;name&gt;</code>. <a href="${REPO_URL}">Source and contributions</a>.</footer>
+<footer>Shapes are shared by their authors under the license shown on each one. Add them from <strong>+ → Add from catalogue…</strong> in the app or with <code>npx nabucad add &lt;name&gt;</code>. <a href="${REPO_URL}">Source and contributions</a>.</footer>
 </body></html>
 `;
 }
@@ -157,11 +158,11 @@ ${body}
 /** The browse page: controls are filled in by app.js from index.json. */
 function browsePage(index) {
   return page({
-    title: 'TemenCAD catalogue',
-    description: `${index.packages.length} shared parametric shapes for TemenCAD: hinges, clips, knobs, boxes and more.`,
+    title: 'NabuCAD catalogue',
+    description: `${index.packages.length} shared parametric shapes for NabuCAD: hinges, clips, knobs, boxes and more.`,
     head: '<script type="module" src="app.js"></script>',
     body: `<div class="head">
-  <div><h1>Shared shapes</h1><p class="muted">Parametric parts shared by TemenCAD users, reviewed and rebuilt on every change. Add one to your project and it is copied in, pinned and yours to edit.</p></div>
+  <div><h1>Shared shapes</h1><p class="muted">Parametric parts shared by NabuCAD users, reviewed and rebuilt on every change. Add one to your project and it is copied in, pinned and yours to edit.</p></div>
   <a class="btn ghost" href="${REPO_URL}#sharing-a-shape" target="_blank" rel="noopener">Share yours</a>
 </div>
 <div class="controls">
@@ -185,10 +186,10 @@ function detailPage(p, index) {
   const importLine = `import { ${p.exports.join(', ')} } from './catalog/${p.name}/${p.module}';`;
   const related = index.packages.filter((q) => q.name !== p.name && q.tags.some((t) => p.tags.includes(t))).slice(0, 3);
   return page({
-    title: `${p.title} · TemenCAD catalogue`,
+    title: `${p.title} · NabuCAD catalogue`,
     description: p.description,
     root: '../',
-    head: `<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="https://belteshazzar.github.io/TemenCAD-catalog/${p.thumb}"><meta name="twitter:card" content="summary_large_image">`,
+    head: `<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="https://belteshazzar.github.io/NabuCAD-catalog/${p.thumb}"><meta name="twitter:card" content="summary_large_image">`,
     body: `<p><a href="../">← All shapes</a></p>
 <div class="detail">
   <div>
@@ -199,7 +200,7 @@ function detailPage(p, index) {
     <h1>${esc(p.title)}</h1>
     <p>${esc(p.description)}</p>
     <div class="actions">
-      <a class="btn primary" href="${APP_URL}#add=${encodeURIComponent(p.name)}">Add in TemenCAD</a>
+      <a class="btn primary" href="${APP_URL}#add=${encodeURIComponent(p.name)}">Add in NabuCAD</a>
       <a class="btn ghost" href="../${p.package}" download>Download .temen</a>
       <a class="btn ghost" href="${REPO_URL}/tree/main/${p.source}" target="_blank" rel="noopener">Source</a>
     </div>
@@ -214,7 +215,7 @@ function detailPage(p, index) {
     </dl>
     <h3>Use it</h3>
     <pre>${esc(importLine)}</pre>
-    <p class="muted">Or from a terminal: <code>npx temencad add ${esc(p.name)}</code></p>
+    <p class="muted">Or from a terminal: <code>npx nabucad add ${esc(p.name)}</code></p>
     <h3>Demo parts</h3>
     <ul class="parts">${p.parts.map((x) => `<li>${esc(x.name)} · ${x.triangles.toLocaleString()} triangles · ${x.volume_mm3.toLocaleString()} mm³</li>`).join('')}</ul>
   </div>

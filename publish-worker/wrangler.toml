@@ -1,3 +1,5 @@
+# The deployed worker keeps its name from before the rename to NabuCAD: the name is part of the URL the app posts to
+# (PUBLISH_URL in its src/config.js).
 name = "temencad-publish"
 main = "worker.js"
 compatibility_date = "2025-01-01"
@@ -7,7 +9,7 @@ compatibility_date = "2025-01-01"
 #                     pull requests on repositories the bot does not own)
 #   TURNSTILE_SECRET  Cloudflare Turnstile secret, pairs with TURNSTILE_SITE_KEY in the app (optional)
 [vars]
-CATALOG_REPO = "belteshazzar/TemenCAD-catalog"   # where pull requests are opened
-FORK_REPO = "temen-bot/TemenCAD-catalog"      # the bot's fork that branches are pushed to
+CATALOG_REPO = "belteshazzar/NabuCAD-catalog"   # where pull requests are opened
+FORK_REPO = "temen-bot/TemenCAD-catalog"      # the bot's fork that branches are pushed to (not renamed)
 ALLOWED_ORIGIN = "https://belteshazzar.github.io"
 MAX_BYTES = "2097152"

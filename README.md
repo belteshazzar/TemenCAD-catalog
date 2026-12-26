@@ -1,6 +1,6 @@
-# TemenCAD catalogue
+# NabuCAD catalogue
 
-Shared, parametric shapes for [TemenCAD](https://github.com/belteshazzar/TemenCAD). Every package here is validated and built on each change, rendered to a thumbnail, and published as a static site at **https://belteshazzar.github.io/TemenCAD-catalog/**. The app's **+ → Add from catalogue…** menu and `npx temencad add <name>` read from that site.
+Shared, parametric shapes for [NabuCAD](https://github.com/belteshazzar/NabuCAD). Every package here is validated and built on each change, rendered to a thumbnail, and published as a static site at **https://belteshazzar.github.io/NabuCAD-catalog/**. The app's **+ → Add from catalogue…** menu and `npx nabucad add <name>` read from that site.
 
 ## Using a package
 
@@ -12,7 +12,7 @@ const { left, right } = hinge(40, { clearance: 0.3 });
 return { left, right };
 ```
 
-From a terminal: `npx temencad add parametric-hinge` (into `./main.js`) or `--into project.temen`.
+From a terminal: `npx nabucad add parametric-hinge` (into `./main.js`) or `--into project.temen`.
 
 Copies are plain files in your project, so they work offline, stay pinned to the version you added, and you can edit them. Each copied script starts with a comment naming the package, version, author and license.
 
@@ -58,11 +58,13 @@ shapes/<name>/
 ## Working on the catalogue
 
 ```sh
-npm install          # installs the TemenCAD release named in package.json (the package with the built core)
+npm install          # installs the NabuCAD release named in package.json (the package with the built core)
 npm run check        # validate and build every package (what pull requests run)
 npm run build        # also writes dist/: index.json, packages/*.temen, thumbs/*.png, index.html
-TEMENCAD_DIR=../TemenCAD npm run build   # build against a local checkout of the app (run `npm run core:wasm` there first)
+NABUCAD_DIR=../NabuCAD npm run build   # build against a local checkout of the app (run `npm run core:wasm` there first)
 ```
+
+Releases up to 0.3.2 predate the rename from TemenCAD, so the dependency in `package.json` and the command it installs are still called `temencad`.
 
 Thumbnails are rendered by `scripts/render.mjs`, a small software rasteriser, so CI needs no browser.
 
