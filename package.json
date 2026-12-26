@@ -4,11 +4,11 @@
   "type": "module",
   "description": "Shared shapes for NabuCAD: validated, rendered and published as a static catalogue.",
   "scripts": {
-    "check": "node scripts/build.mjs --check && temencad test shapes/",
+    "check": "node scripts/build.mjs --check && nabucad test shapes/",
     "build": "node scripts/build.mjs",
-    "test": "temencad test shapes/"
+    "test": "nabucad test shapes/"
   },
   "dependencies": {
-    "temencad": "https://github.com/belteshazzar/NabuCAD/releases/download/v0.3.2/temencad-0.3.2.tgz"
+    "nabucad": "https://github.com/belteshazzar/NabuCAD/releases/download/v0.5.0/nabucad-0.5.0.tgz"
   }
 }

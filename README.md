@@ -12,7 +12,7 @@ const { left, right } = hinge(40, { clearance: 0.3 });
 return { left, right };
 ```
 
-From a terminal: `npx nabucad add parametric-hinge` (into `./main.js`) or `--into project.temen`.
+From a terminal: `npx nabucad add parametric-hinge` (into `./main.js`) or `--into project.nabu`.
 
 Copies are plain files in your project, so they work offline, stay pinned to the version you added, and you can edit them. Each copied script starts with a comment naming the package, version, author and license.
 
@@ -51,7 +51,7 @@ shapes/<name>/
 
 ## Sharing a shape
 
-**From the app**: menu → **Share…** fills in the manifest, renders a preview and opens a pull request for you (when the publish endpoint is deployed, see below). Without it, the app downloads `<name>.temen` and `manifest.json` for you to add by hand.
+**From the app**: menu → **Share…** fills in the manifest, renders a preview and opens a pull request for you (when the publish endpoint is deployed, see below). Without it, the app downloads `<name>.nabu` and `manifest.json` for you to add by hand.
 
 **By hand**: fork this repository, add a folder under `shapes/`, run `npm install && npm run check`, and open a pull request. The *Validate packages* workflow builds every package; a maintainer reviews and merges, and the site redeploys automatically.
 
@@ -60,11 +60,9 @@ shapes/<name>/
 ```sh
 npm install          # installs the NabuCAD release named in package.json (the package with the built core)
 npm run check        # validate and build every package (what pull requests run)
-npm run build        # also writes dist/: index.json, packages/*.temen, thumbs/*.png, index.html
+npm run build        # also writes dist/: index.json, packages/*.nabu, thumbs/*.png, index.html
 NABUCAD_DIR=../NabuCAD npm run build   # build against a local checkout of the app (run `npm run core:wasm` there first)
 ```
-
-Releases up to 0.3.2 predate the rename from TemenCAD, so the dependency in `package.json` and the command it installs are still called `temencad`.
 
 Thumbnails are rendered by `scripts/render.mjs`, a small software rasteriser, so CI needs no browser.
 

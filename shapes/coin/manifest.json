@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "title": "coin",
   "description": "first shared package!",
-  "author": "temen",
+  "author": "NabuCAD",
   "license": "CC0-1.0",
   "tags": [],
   "module": "coin.js",

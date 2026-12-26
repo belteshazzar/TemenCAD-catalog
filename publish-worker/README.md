@@ -4,7 +4,7 @@ A Cloudflare Worker (free tier) that turns a package submitted by the app's **Sh
 
 ## Flow
 
-1. The app POSTs `multipart/form-data` with `manifest` (JSON), `package` (the `.temen` zip) and optionally `turnstile` (a Turnstile token).
+1. The app POSTs `multipart/form-data` with `manifest` (JSON), `package` (the `.nabu` zip) and optionally `turnstile` (a Turnstile token).
 2. The worker checks the origin, size limits, the manifest and the Turnstile token, then with a bot token:
    - creates a branch `share/<name>-<short id>` on the bot's fork from the catalogue's `main`,
    - commits `shapes/<name>/…` (every file in the package plus `manifest.json`, and the app's render as `preview.png`),

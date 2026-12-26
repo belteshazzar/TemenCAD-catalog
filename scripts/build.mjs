@@ -1,6 +1,6 @@
 /**
  * Validate every package under shapes/, build it with the NabuCAD engine, render a thumbnail and
- * write the static catalogue to dist/ (index.json, packages/*.temen, thumbs/*.png, index.html).
+ * write the static catalogue to dist/ (index.json, packages/*.nabu, thumbs/*.png, index.html).
  *   node scripts/build.mjs           build dist/
  *   node scripts/build.mjs --check   validate and build only (pull requests); no dist/ output
  * Set NABUCAD_DIR to a checkout of the app to build against local sources instead of the npm dependency.
@@ -10,8 +10,7 @@ import { execSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// Releases up to 0.3.2 predate the rename to NabuCAD, so the npm package is still called temencad.
-const base = process.env.NABUCAD_DIR ? pathToFileURL(resolve(process.env.NABUCAD_DIR) + '/').href : 'temencad/';
+const base = process.env.NABUCAD_DIR ? pathToFileURL(resolve(process.env.NABUCAD_DIR) + '/').href : 'nabucad/';
 const { buildProject, projectFromFolder } = await import(base + 'src/headless.js');
 const { validateManifest, buildPackage, findExports, MANIFEST, THUMB, API_VERSION } = await import(base + 'src/package.js');
 const { isScript, ENTRY } = await import(base + 'src/project.js');
@@ -104,13 +103,13 @@ mkdirSync(join(DIST, 'thumbs'), { recursive: true });
 const index = { generated: new Date().toISOString(), apiVersion: API_VERSION, packages: [] };
 for (const e of entries) {
   const pkg = buildPackage(e.project, e.manifest, e.thumb.buffer.slice(e.thumb.byteOffset, e.thumb.byteOffset + e.thumb.byteLength));
-  writeFileSync(join(DIST, 'packages', `${e.name}.temen`), pkg);
+  writeFileSync(join(DIST, 'packages', `${e.name}.nabu`), pkg);
   writeFileSync(join(DIST, 'thumbs', `${e.name}.png`), e.thumb);
   index.packages.push({
     ...e.manifest,
     files: e.project.names(),
     bytes: pkg.length,
-    package: `packages/${e.name}.temen`,
+    package: `packages/${e.name}.nabu`,
     thumb: `thumbs/${e.name}.png`,
     source: `shapes/${e.name}/`,
     page: `p/${e.name}.html`,
@@ -201,7 +200,7 @@ function detailPage(p, index) {
     <p>${esc(p.description)}</p>
     <div class="actions">
       <a class="btn primary" href="${APP_URL}#add=${encodeURIComponent(p.name)}">Add in NabuCAD</a>
-      <a class="btn ghost" href="../${p.package}" download>Download .temen</a>
+      <a class="btn ghost" href="../${p.package}" download>Download .nabu</a>
       <a class="btn ghost" href="${REPO_URL}/tree/main/${p.source}" target="_blank" rel="noopener">Source</a>
     </div>
     <dl class="meta">
